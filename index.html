@@ -561,6 +561,7 @@ class Game {
     this.baseAlive = true;
     this.keys = keys;
     this.inputCooldown = { up:0, down:0, left:0, right:0 };
+    initMap(); // Must init map before the game loop starts!
   }
 
   start() {
@@ -783,12 +784,17 @@ class Game {
 
   draw() {
     // Clear canvas
-    ctx.fillStyle = '#222';
+    ctx.fillStyle = '#1a1a2e';
     ctx.fillRect(0, 0, CW, CH);
 
     // --- Play area background ---
-    ctx.fillStyle = '#2a2a2a';
+    ctx.fillStyle = '#1c1c1c';
     ctx.fillRect(0, 0, PLAY_W, PLAY_H);
+
+    // Play area border
+    ctx.strokeStyle = '#444';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0, 0, PLAY_W, PLAY_H);
 
     // --- Draw map tiles ---
     for (let row = 0; row < ROWS; row++) {
@@ -938,7 +944,11 @@ document.addEventListener('keydown', (e) => {
 
 // Game loop
 function loop() {
-  game.cycle();
+  try {
+    game.cycle();
+  } catch (e) {
+    console.error('Game error:', e);
+  }
   requestAnimationFrame(loop);
 }
 loop();
